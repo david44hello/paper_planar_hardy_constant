@@ -1,0 +1,274 @@
+
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={The Hardy Constant of Simply Connected Proper Planar Domains Has Lower Bound 3/40, Improving Ancona's 1/16},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathbb D}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\Div}{\operatorname{div}}
+
+\title[Hardy Constant of Simply Connected Proper Planar Domains]{The Hardy Constant of Simply Connected Proper Planar Domains Has Lower Bound 3/40, Improving Ancona's 1/16}
+\author{Dave Goel}
+\subjclass[2020]{Primary 26D10; Secondary 30C55, 30F45, 35A23}
+\keywords{Hardy inequality, simply connected planar domains, conformal radius, univalent functions, area theorem}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25679807}{December 27, 2026, 08:25 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/FSGSL.HTWDH}{mathpreprints.org/FSGSL.HTWDH}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+We raise Ancona's universal lower bound for the distance-to-boundary Hardy constant of simply connected proper planar domains from $1/16$ to $3/40$. No boundedness or boundary regularity is assumed. This narrows the interval in Problem 1 of Barbatis's review. We use the area theorem for univalent functions to control the divergence of a vector field built from the conformal radius. A second correction to the hyperbolic Hardy field cancels a first derivative term.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/FSGSL.HTWDH}{mathpreprints.org/FSGSL.HTWDH} and \href{https://github.com/david44hello/paper_planar_hardy_constant/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-27, 08:25 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25679807}{doi:10.5281/zenodo.25679807} (latest \href{https://doi.org/10.5281/zenodo.25679806}{25679806}) \textperiodcentered{} \href{https://github.com/david44hello/paper_planar_hardy_constant/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_planar_hardy_constant/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction}
+For a simply connected proper domain $\Omega\subsetneq\mathbb C$, put
+$\delta(w)=\operatorname{dist}(w,\partial\Omega)$ for the Euclidean distance from $w\in\Omega$ to the boundary $\partial\Omega$, let $\nabla u$ denote the Euclidean gradient of a function $u$ (with $|\nabla u|^2=|\nabla\operatorname{Re}u|^2+|\nabla\operatorname{Im}u|^2$ under the identification $\mathbb C\cong\mathbb R^2$), and let $dA$ denote plane area (two-dimensional Lebesgue measure). Denote by $C^\infty_c(\Omega)$ the space of smooth compactly supported complex-valued functions on $\Omega$.
+\begin{theorem}\label{main}
+For every simply connected proper domain $\Omega\subsetneq\mathbb C$ and every $u\in C^\infty_c(\Omega)$,
+\[
+                 \int_\Omega |\nabla u|^2\,dA
+                   \ \ge\ \frac{3}{40}\int_\Omega\frac{|u|^2}{\delta^2}\,dA .
+\]
+\end{theorem}
+The same estimate holds on the Dirichlet Sobolev space $H^1_0(\Omega)$
+by approximation and Fatou's lemma. It suffices to prove the result for
+real functions by taking real and imaginary parts separately.
+
+Ancona's bound $1/16$ \cite{Ancona} follows by transferring the half-plane inequality
+through a conformal map and using Koebe's quarter theorem
+\cite[Theorem 3.1]{Barbatis}. See also Laptev and Sobolev \cite[\S3]{LS} for the conformal transfer and \cite[Theorems 1.2 and 1.4]{LS} for
+improvements in suitable parameter ranges under geometric assumptions. For the unrestricted class of simply connected proper planar domains,
+Barbatis \cite[Problem 1]{Barbatis} lists finding the best universal constant
+as an open problem and suggests narrowing the known interval as an
+intermediate goal. Theorem~\ref{main} raises the lower
+endpoint in that review by twenty percent. We do not determine the exact constant.
+
+\section{Hyperbolic coordinates}
+
+Equip $\Omega$ with its hyperbolic metric of curvature $-1$,
+written $e^{-2L}|dw|^2$. Thus $e^L$ is half the conformal radius.
+From now on all gradients, inner products, divergences and Laplacians use
+this metric unless indicated otherwise. Write $\Delta=\Div\nabla$ and
+$d\mu=e^{-2L}dA$. Define
+\[
+                 R=\frac{e^L}{\delta},\qquad
+                 m=\frac{|\nabla L|^2}{4},\qquad D=1-m .
+\]
+We will construct a smooth real vector field $V$ with
+\begin{equation}\label{goal}
+                 \Div V-|V|^2\ge cR^2,\qquad c=\frac{3}{40}.
+\end{equation}
+Indeed, integrating $|\nabla u+uV|^2$ gives
+\[
+        \int_\Omega |\nabla u|^2\,d\mu
+             \ge\int_\Omega(\Div V-|V|^2)u^2\,d\mu .
+\]
+The integral on the left is the Euclidean Dirichlet integral,
+and $R^2d\mu=\delta^{-2}dA$. We will use $R$ only pointwise.
+
+Fix any conformal parametrization by the upper half-plane $\HH$,
+with height coordinate $y$. The vector field
+\[
+             X=-\nabla\log\sqrt y
+\]
+satisfies $|X|=1/2$ and $\Div X=1/2$ by the metric $|dz|^2/y^2$.
+Using $X$ alone gives the lower bound $1/16$ since $R\le2$.
+We seek a correction with positive divergence where $R$ is near two.
+We first relate $R$ to the derivatives of $L$ at a point.
+
+\subsection{Local formulas}
+At any chosen point take a conformal map $G:\D\to\Omega$ from the
+unit disk onto $\Omega$ sending zero to that point. Set
+\[
+ g(z)=\frac{G(z)-G(0)}{G'(0)}
+      = z+2xz^2+bz^3+\cdots,\qquad
+ \frac{z}{g(z)}=1-2xz+kz^2+vz^3+\cdots ,
+\]
+rotating the parameter first so $x\ge0$. Put
+\[
+               B=3b-8x^2,\qquad Z=B-x^2=3(x^2-k).
+\]
+In this chart $L$ is a constant plus
+$\log(1-|z|^2)+\log|g'(z)|$ by the metric $4|dz|^2/(1-|z|^2)^2$.
+The identities at zero, with components in the orthonormal frame
+of half the coordinate vectors, are
+\begin{equation}\label{jets}
+ \begin{aligned}
+  \Delta L&=-1, &\nabla L&=(2x,0), &m&=x^2,\\
+  \Delta D&=\tfrac14(8m-1-|B|^2),&
+  \nabla D&=-\tfrac x2(\Re B-1,-\Im B).
+ \end{aligned}
+\end{equation}
+For detail, the linear and quadratic terms of $\log |g'|$ are
+$\Re(4xz+Bz^2)$. Hence the Euclidean Hessian of $L$ at zero has
+diagonal entries $-2\pm2\Re B$ and off-diagonal entry $-2\Im B$.
+Its squared norm is $8(1+|B|^2)$ and the Euclidean Laplacian of $L$
+is $-4/(1-|z|^2)^2$, with zero gradient there.
+Differentiate $m=(1-|z|^2)^2|\nabla_{\rm Eucl} L|^2/16$ to get
+\eqref{jets}, using one fourth of the Euclidean Laplacian at zero.
+
+\section{A coefficient estimate at the nearest omitted value}
+
+For the coefficients just defined the area theorem gives
+\begin{equation}\label{area}
+       3|k-x^2|^2+5|v+x(k-x^2)|^2\le 4(1-|x|^2).
+\end{equation}
+This holds even when $x$ is complex. Indeed the exterior map
+\[
+ \frac1{\sqrt{g(1/\zeta^2)}}=\zeta-\frac{x}{\zeta}
+     +\frac{k-x^2}{2\zeta^3}+\frac{v+x(k-x^2)}{2\zeta^5}+\cdots
+\]
+is holomorphic and univalent for $|\zeta|>1$. Take the branch
+using the holomorphic square root of $z/g(z)$ equal to one at zero.
+Squaring excludes coincidences except possibly at opposite points,
+which are excluded by oddness and nonvanishing. For an exterior
+univalent function $\zeta+\sum_{j\ge1} b_j\zeta^{-j}$ the enclosed
+area of the image of $|\zeta|=r>1$ is
+$\pi(r^2-\sum_{j\ge1}j|b_j|^2 r^{-2j})$ by integration around the
+circle. Nonnegativity and $r\downarrow1$ give \eqref{area} on
+retaining the first three terms. In particular
+\[
+                  0\le m\le1,\qquad |Z|^2\le12D .
+\]
+
+Choose a nearest omitted value $w$ of $g$ to zero. The map
+$g/(1-g/w)$ is again normalized and univalent. Its reciprocal
+expansion changes only by subtracting $z/w$ from $z/g(z)$.
+Thus the coefficients $k,v$ are unchanged, while $x$ becomes
+$r=x+1/(2w)$. Put $h=1-|r|^2$. By \eqref{area} on this second map,
+$h\ge0$, and Cauchy--Schwarz gives
+\[
+ |v|^2=|v+r(k-r^2)-r(k-r^2)|^2
+          \le 4h(1/5+|r|^2/3)\le 32h/15 .
+\]
+Returning to the first map and using the common coefficient $v$ yields
+\[
+          \frac{x|Z|}{3}\le
+             \sqrt{\frac{4D-|Z|^2/3}{5}}+\sqrt{\frac{32h}{15}} .
+\]
+Square using $(a+b)^2\le 9a^2/5+9b^2/4$ to obtain
+\begin{equation}\label{gain}
+               h\ge\frac{25m+27}{1080}|Z|^2-\frac{3D}{10}.
+\end{equation}
+Since $e^{L(G(0))}=|G'(0)|/2$, we have
+$R=1/(2|w|)=|x-r|\le1+x$ at our point. In fact
+\[
+                (1+x)^2-R^2=(1+x)h+x|1+r|^2.
+\]
+We need this saving together with the term in $|Z|^2$ from
+the divergence calculation below. From \eqref{gain},
+\begin{equation}\label{combined}
+ \begin{aligned}
+ -\frac{|Z|^2}{120}+c\big((1+x)^2-R^2\big)
+  &\ge -\frac{|Z|^2}{120}
+         +c(1+x)\left(\frac{25m+27}{1080}|Z|^2-\frac{3D}{10}\right)\\
+  &\ge -\frac{D}{10}+\frac{(1+x)mD}{48}.
+ \end{aligned}
+\end{equation}
+Indeed the coefficient of $|Z|^2$ is negative since
+$2c\cdot52/1080<1/120$. Substitute $12D$ for $|Z|^2$.
+
+\section{The vector field}
+
+Define globally on $\Omega$
+\[
+          W=\nabla D-\tfrac12 D\nabla L,\qquad
+          U=W+2DX,\qquad V=X+U/30 .
+\]
+The first correction in $W$ completes a square in the disk data.
+Indeed \eqref{jets} gives $\nabla D\cdot\nabla L=-m(\Re B-1)$, so
+\[
+ \begin{aligned}
+ \Div W
+    &=\tfrac14(8m-1-|B|^2)+\tfrac m2(\Re B-1)+\tfrac D2\\
+    &=\tfrac32 m+\tfrac14(D^2-|Z|^2),\\
+ |W|&=\tfrac{x}{2}|Z+D| .
+ \end{aligned}
+\]
+The addition of $2DX$ cancels the derivative of $D$ in the cross term
+with $X$. In fact, since $\Div X=2|X|^2$,
+\[
+                 \Div U-2X\cdot U=\Div W+ D X\cdot\nabla L .
+\]
+Here $X\cdot\nabla L\ge -x$. By $|Z|^2\le 12D$ and $x^2+D=1$,
+\[
+ |U|\le\tfrac x2(\sqrt{12D}+D)+D
+         \le \sqrt D\big(\sqrt3\,x+\tfrac32\sqrt D\big)
+         \le \sqrt{21D/4}.
+\]
+Combining these inequalities with \eqref{combined} now gives
+\[
+ \begin{aligned}
+ \Div V-|V|^2-cR^2
+   &=\tfrac14+\tfrac1{30}(\Div U-2X\cdot U)-\tfrac1{900}|U|^2-cR^2\\
+   &\ge\tfrac14+\tfrac m{20}+\tfrac{D^2}{120}
+       -\tfrac D{10}+\tfrac{(1+x)mD}{48}
+       -\tfrac{xD}{30}-\tfrac{7D}{1200}-c(1+x)^2\\
+   &=D\left(\frac3{40}\frac{1-x}{1+x}-\frac{x}{30}
+             -\frac{7}{1200}+\frac{1-x^2}{120}
+             +\frac{(1+x)x^2}{48}\right).
+ \end{aligned}
+\]
+Multiplying the parenthesis by $1200(1+x)$ and writing $s=1-x\in[0,1]$
+gives
+\[
+ \begin{aligned}
+ 93-127x-25x^2+40x^3+25x^4
+       &=6-43s+245s^2-140s^3+25s^4\\
+       &\ge 6-43s+105s^2>0
+ \end{aligned}
+\]
+by the negative discriminant $(-43)^2-4\cdot 6\cdot 105=-671<0$. Thus \eqref{goal} holds, including when
+$D=0$. This proves Theorem~\ref{main}.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{Ancona} A. Ancona, \emph{On strong barriers and an inequality of Hardy for domains in $\mathbb{R}^n$},
+J. London Math. Soc. (2) 34 (1986), 274--290,
+\href{https://doi.org/10.1112/jlms/s2-34.2.274}{doi:10.1112/jlms/s2-34.2.274}.
+\bibitem{Barbatis} G. Barbatis, \emph{The Hardy constant: a review},
+\href{https://arxiv.org/abs/2311.08017}{arXiv:2311.08017} (2023).
+\bibitem{LS} A. Laptev and A. V. Sobolev,
+\emph{Hardy inequalities for simply connected planar domains},
+\href{https://arxiv.org/abs/math/0603362}{arXiv:math/0603362} (2006).
+\end{thebibliography}
+\end{document}
