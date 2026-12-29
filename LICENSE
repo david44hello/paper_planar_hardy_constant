@@ -1,0 +1,16 @@
+Repository License
+
+1. Manuscript (`paper/`):
+   Copyright (C) Dave Goel 2026–now. All rights reserved.
+   The manuscript PDF, the LaTeX source and the figures are provided for
+   reading, review, and verification; all other rights are reserved.
+
+2. Lean 4 formalization and repository documentation
+   (`lean/` and root documentation):
+   Copyright (C) Dave Goel 2026–now. All rights reserved.
+   These files are provided for reading, review, and verification; all other
+   rights are reserved.
+
+3. Reused and adapted Apache-2.0 files:
+   Third-party attributions and preserved Apache License, Version 2.0 terms
+   for reused and adapted files appear in `NOTICE` and `licenses/Apache-2.0.txt`.

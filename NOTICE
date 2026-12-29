@@ -1,0 +1,32 @@
+Third-party notices and reused Apache-2.0 files
+
+1. `lean/PlanarHardy/External/LogIncrement.lean`,
+   `lean/PlanarHardy/External/Degree.lean`, and
+   `lean/PlanarHardy/External/UnivalentArea.lean`
+   - Upstream source: OpenAI (`https://github.com/openai/math`, commit
+     `25d68c071b4859f800ddbe07a3d51f37830104d2`,
+     `lean/OAI/Analysis/IntegralMeans/{LogIncrement,Degree,UnivalentArea}.lean`).
+   - License: Apache License, Version 2.0 (full text in `licenses/Apache-2.0.txt`).
+   - Modifications: Updated for Lean `v4.37.1` module mode (`module`,
+     `public import`, `@[expose] public noncomputable section`), tightened to
+     focused Mathlib imports, applied three Lean `v4.37.1` compatibility updates
+     in `Degree.lean`, and added provenance comments.
+
+2. `lean/PlanarHardy/External/RiemannMapping.lean`
+   - Upstream author: Dave Goel.
+   - Upstream source: `https://github.com/david44hello/paper_dual-mean-value-conjecture`
+     (commit `1f8423960e471aa10ba3b1ae6bc55e39bf3e20d7`,
+     `lean/DualSmale/Proofs/RiemannMappingFull.lean`).
+   - License: Apache License, Version 2.0 (full text in `licenses/Apache-2.0.txt`).
+   - Modifications: Adapted module path and imports for `PlanarHardy` on Lean `v4.37.1`.
+
+3. `lean/PlanarHardy/External/DiscIntegral.lean`,
+   `lean/PlanarHardy/External/PolynomialArea.lean`, and
+   `lean/PlanarHardy/External/AreaTheorem.lean`
+   - Upstream author: Dave Goel.
+   - Upstream source: `https://github.com/david44hello/paper_avkhadiev-wirths-2006-generalized-goodman`
+     (commit `9f8e1c9dc4941782fa0f45bbcb0e3130a575031f`,
+     `lean/Goodman/PlaneDegree/{DiscIntegral,PolynomialArea,AreaTheorem}.lean`).
+   - License: Apache License, Version 2.0 (full text in `licenses/Apache-2.0.txt`).
+   - Modifications: Tightened to focused Mathlib imports and updated local module
+     imports for `PlanarHardy` on Lean `v4.37.1`.
